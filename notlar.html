@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block icerik %}
+  <form method="post" class="dikey">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input name="baslik" placeholder="Başlık" aria-label="Başlık" maxlength="100" required>
+    <textarea name="icerik" placeholder="Notun..." aria-label="Not" rows="4"></textarea>
+    <button>Not ekle</button>
+  </form>
+
+  {% for n in notlar %}
+    <article>
+      <h2>{{ n['baslik'] }}</h2>
+      <p class="metin">{{ n['icerik'] }}</p>
+      <div class="islemler">
+        <a href="{{ url_for('duzenle', not_id=n['id']) }}">Düzenle</a>
+        <form method="post" action="{{ url_for('sil', not_id=n['id']) }}">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <button class="sil">Sil</button>
+        </form>
+      </div>
+    </article>
+  {% else %}
+    <p>Henüz notun yok.</p>
+  {% endfor %}
+{% endblock %}

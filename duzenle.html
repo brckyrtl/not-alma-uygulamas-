@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block icerik %}
+  <h2>Notu düzenle</h2>
+  <form method="post" class="dikey">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input name="baslik" value="{{ kayit['baslik'] }}" aria-label="Başlık" maxlength="100" required>
+    <textarea name="icerik" aria-label="Not" rows="8">{{ kayit['icerik'] }}</textarea>
+    <button>Kaydet</button>
+  </form>
+  <p><a href="{{ url_for('ana') }}">Vazgeç</a></p>
+{% endblock %}

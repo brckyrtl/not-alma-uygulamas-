@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block icerik %}
+  <h2>{{ baslik }}</h2>
+  <form method="post" class="dikey">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Kullanıcı adı <input name="ad" required></label>
+    <label>Şifre <input type="password" name="sifre" required></label>
+    <button>{{ baslik }}</button>
+  </form>
+  {% if request.endpoint == "giris" %}
+    <p>Hesabın yok mu? <a href="{{ url_for('kayit') }}">Kayıt ol</a></p>
+  {% else %}
+    <p>Hesabın var mı? <a href="{{ url_for('giris') }}">Giriş yap</a></p>
+  {% endif %}
+{% endblock %}

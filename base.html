@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notlarım</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Notlarım</h1>
+      {% if g.kullanici %}
+        <form method="post" action="{{ url_for('cikis') }}">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <button>Çıkış ({{ g.kullanici['ad'] }})</button>
+        </form>
+      {% endif %}
+    </header>
+
+    {% for mesaj in get_flashed_messages() %}
+      <p class="mesaj">{{ mesaj }}</p>
+    {% endfor %}
+
+    {% block icerik %}{% endblock %}
+  </main>
+</body>
+</html>
